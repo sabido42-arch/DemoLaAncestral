@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>La Ancestral - Demo</title>
+  <link rel="stylesheet" href="styles.css"/>
+</head>
+<body>
+  <aside class="sidebar">
+    <div class="brand">
+      <div class="logo">🌿</div>
+      <div>
+        <h1>La Ancestral</h1>
+        <p>Gestión sencilla</p>
+      </div>
+    </div>
+
+    <nav>
+      <button class="nav active" data-section="inicio">Inicio</button>
+      <button class="nav" data-section="clientes">Clientes</button>
+      <button class="nav" data-section="citas">Citas</button>
+      <button class="nav" data-section="historial">Historial</button>
+      <button class="nav" data-section="pagos">Pagos</button>
+      <button class="nav" data-section="bonos">Bonos regalo</button>
+      <button class="nav" data-section="yoga">Yoga</button>
+    </nav>
+  </aside>
+
+  <main class="main">
+    <header class="topbar">
+      <div>
+        <h2 id="pageTitle">Inicio</h2>
+        <p id="pageSubtitle">Resumen general de La Ancestral</p>
+      </div>
+      <span class="badge">Demo visual</span>
+    </header>
+
+    <section id="inicio" class="section active">
+      <div class="cards">
+        <div class="card">
+          <span class="icon">📅</span>
+          <h3>Citas de hoy</h3>
+          <p class="big">3</p>
+          <small>2 tratamientos + 1 yoga</small>
+        </div>
+        <div class="card">
+          <span class="icon">💶</span>
+          <h3>Pagos pendientes</h3>
+          <p class="big">55 €</p>
+          <small>2 personas pendientes</small>
+        </div>
+        <div class="card">
+          <span class="icon">🧘</span>
+          <h3>Yoga tarde</h3>
+          <p class="big">2 libres</p>
+          <small>8 personas inscritas</small>
+        </div>
+      </div>
+
+      <div class="panel">
+        <h3>Accesos rápidos</h3>
+        <div class="quick">
+          <button onclick="go('citas')">Ver citas</button>
+          <button onclick="go('historial')">Buscar historial</button>
+          <button onclick="go('pagos')">Ver pagos pendientes</button>
+          <button onclick="go('clientes')">Añadir cliente</button>
+        </div>
+      </div>
+
+      <div class="panel">
+        <h3>Citas de hoy</h3>
+        <table>
+          <thead><tr><th>Hora</th><th>Cliente</th><th>Motivo</th><th>Estado</th></tr></thead>
+          <tbody>
+            <tr><td>10:00</td><td>Isabel</td><td>Tendinitis y rodilla</td><td><span class="tag pending">Pendiente</span></td></tr>
+            <tr><td>12:00</td><td>María López</td><td>Cervicales</td><td><span class="tag pending">Pendiente</span></td></tr>
+            <tr><td>18:00</td><td>Yoga tarde</td><td>Grupo</td><td><span class="tag ok">Programada</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="clientes" class="section">
+      <div class="layout">
+        <div class="panel">
+          <div class="panelHead">
+            <h3>Clientes</h3>
+            <button onclick="openClientForm()">+ Añadir cliente</button>
+          </div>
+          <input class="search" id="clientSearch" placeholder="Buscar cliente por nombre..." oninput="renderClients()"/>
+          <div id="clientList" class="list"></div>
+        </div>
+
+        <div class="panel detail" id="clientDetail">
+          <h3>Ficha del cliente</h3>
+          <p>Selecciona una persona para ver sus datos.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="citas" class="section">
+      <div class="panel">
+        <div class="panelHead">
+          <h3>Citas</h3>
+          <button onclick="alertDemo('Cita preparada para guardar en la aplicación real')">+ Añadir cita</button>
+        </div>
+        <table>
+          <thead><tr><th>Fecha</th><th>Hora</th><th>Cliente</th><th>Tratamiento</th><th>Estado</th></tr></thead>
+          <tbody>
+            <tr><td>2026-07-15</td><td>10:00</td><td>Isabel</td><td>Seguimiento tendinitis</td><td><span class="tag pending">Pendiente</span></td></tr>
+            <tr><td>2026-07-15</td><td>12:00</td><td>María López</td><td>Masaje descontracturante</td><td><span class="tag pending">Pendiente</span></td></tr>
+            <tr><td>2026-07-16</td><td>11:30</td><td>Ana Martín</td><td>Drenaje linfático</td><td><span class="tag ok">Confirmada</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="historial" class="section">
+      <div class="layout">
+        <div class="panel">
+          <h3>Buscar historial</h3>
+          <p class="muted">Aquí podrá ver qué se hizo a cada persona en sesiones anteriores.</p>
+          <select id="historySelect" onchange="renderHistory()">
+            <option value="1">Isabel</option>
+            <option value="2">María López</option>
+            <option value="3">Ana Martín</option>
+          </select>
+          <button onclick="alertDemo('Sesión añadida al historial en la aplicación real')">+ Añadir sesión realizada</button>
+        </div>
+
+        <div class="panel">
+          <h3>Historial del cliente</h3>
+          <div id="historyBox"></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="pagos" class="section">
+      <div class="panel">
+        <div class="panelHead">
+          <h3>Pagos pendientes</h3>
+          <button onclick="alertDemo('Pago registrado en la aplicación real')">Registrar pago</button>
+        </div>
+        <table>
+          <thead><tr><th>Cliente</th><th>Total</th><th>Pagado</th><th>Pendiente</th><th>Método</th><th>Nota</th></tr></thead>
+          <tbody>
+            <tr><td>Ana Martín</td><td>40 €</td><td>20 €</td><td><strong>20 €</strong></td><td>Bizum</td><td>Paga el resto próxima sesión</td></tr>
+            <tr><td>Isabel</td><td>35 €</td><td>0 €</td><td><strong>35 €</strong></td><td>Pendiente</td><td>Tratamiento de seguimiento</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="bonos" class="section">
+      <div class="panel">
+        <div class="panelHead">
+          <h3>Bonos regalo</h3>
+          <button onclick="alertDemo('Bono preparado para guardar en la aplicación real')">+ Crear bono</button>
+        </div>
+        <div class="gridList">
+          <div class="ticket">
+            <h4>BR-2026-001</h4>
+            <p>Para: Carmen</p>
+            <p>Importe: 50 €</p>
+            <span class="tag ok">Disponible</span>
+          </div>
+          <div class="ticket">
+            <h4>BR-2026-002</h4>
+            <p>Para: Ana</p>
+            <p>Importe: 35 €</p>
+            <span class="tag used">Canjeado</span>
+          </div>
+          <div class="ticket">
+            <h4>BR-2026-003</h4>
+            <p>Para: Lucía</p>
+            <p>Importe: 70 €</p>
+            <span class="tag ok">Disponible</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="yoga" class="section">
+      <div class="panel">
+        <div class="panelHead">
+          <h3>Sesiones de yoga</h3>
+          <button onclick="alertDemo('Persona apuntada a yoga en la aplicación real')">Apuntar persona</button>
+        </div>
+        <table>
+          <thead><tr><th>Fecha</th><th>Turno</th><th>Hora</th><th>Plazas</th><th>Inscritos</th><th>Libres</th></tr></thead>
+          <tbody>
+            <tr><td>2026-07-15</td><td>Mañana</td><td>10:00</td><td>10</td><td>6</td><td><strong>4</strong></td></tr>
+            <tr><td>2026-07-15</td><td>Tarde</td><td>18:00</td><td>10</td><td>8</td><td><strong>2</strong></td></tr>
+            <tr><td>2026-07-16</td><td>Mañana</td><td>10:00</td><td>10</td><td>5</td><td><strong>5</strong></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <div id="modal" class="modal hidden">
+    <div class="modalBox">
+      <button class="close" onclick="closeModal()">×</button>
+      <h3>Añadir cliente</h3>
+      <label>Nombre</label>
+      <input id="newName" placeholder="Nombre del cliente"/>
+      <label>Teléfono</label>
+      <input id="newPhone" placeholder="Teléfono"/>
+      <label>Observaciones importantes</label>
+      <textarea id="newNotes" placeholder="Dolencias, lesiones, alergias..."></textarea>
+      <button onclick="saveFakeClient()">Guardar cliente</button>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
